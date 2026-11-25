@@ -1,0 +1,14 @@
+# macOS
+.DS_Store
+
+# Dependencies / build
+node_modules/
+vendor/
+
+# Editors
+.vscode/
+.idea/
+*.swp
+
+# Env / secrets
+.env.local
