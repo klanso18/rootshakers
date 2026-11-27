@@ -22,6 +22,14 @@ add_action('wp_enqueue_scripts', function () {
     [],
     null
   );
+
+  wp_enqueue_script(
+    'mytheme-main',
+    get_stylesheet_directory_uri() . '/main.js',
+    [],
+    filemtime(get_stylesheet_directory() . '/main.js'),
+    ['in_footer' => true]
+  );
 });
 
 add_action('after_setup_theme', function () {
