@@ -1,5 +1,7 @@
 <?php
 
+require_once get_template_directory() . '/inc/security.php';
+
 add_action('wp_enqueue_scripts', function () {
 
   wp_enqueue_style(
@@ -54,14 +56,17 @@ function register_concert_cpt()
       'edit_item' => 'Modifier le concert',
       'menu_name' => 'Concerts'
     ],
-    'public' => true,
-    'has_archive' => true,
-    'rewrite' => ['slug' => 'concerts'],
+    // Concerts are only displayed in the front page table:
+    // no single pages, no archive, but still editable in the admin.
+    'public' => false,
+    'show_ui' => true,
+    'show_in_menu' => true,
+    'show_in_rest' => true, // required by the block editor
+    'has_archive' => false,
+    'rewrite' => false,
+    'query_var' => false,
     'menu_icon' => 'dashicons-tickets-alt',
     'supports' => ['title', 'editor', 'thumbnail'],
-    'show_in_rest' => true,
-    'taxonomies' => ['category'],
-    'publicly_queryable' => true,
   ]);
 }
 add_action('init', 'register_concert_cpt');
