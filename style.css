@@ -138,7 +138,7 @@ h2 {
   }
 
   .logo .custom-logo {
-    width: clamp(450px, 20vw, 220px);
+    width: min(450px, 80vw);
     height: auto;
   }
 
@@ -160,7 +160,7 @@ h2 {
   }
 
   .logo .custom-logo {
-    width: clamp(350px, 20vw, 220px);
+    width: min(350px, 85vw);
     height: auto;
   }
 
@@ -231,6 +231,12 @@ h2 {
 .tour-table a {
   color: #ffffff;
   text-decoration: underline;
+}
+
+.tour-empty {
+  margin: 0;
+  color: #ffffff;
+  font-size: 1.125rem;
 }
 
 @media (max-width: 768px) {

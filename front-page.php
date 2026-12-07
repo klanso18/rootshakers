@@ -33,6 +33,29 @@
     <div class="container">
       <h2>Concerts</h2>
       <div class="wrapper">
+        <?php
+        // current_time() uses the site timezone (Settings > General), date() would use UTC.
+        $today = current_time('Ymd');
+
+        $query = new WP_Query([
+          'post_type' => 'concert',
+          'posts_per_page' => -1,
+          'no_found_rows' => true,
+          'meta_key' => 'concert_date',
+          'orderby' => 'meta_value_num',
+          'order' => 'ASC',
+          'meta_type' => 'NUMERIC',
+          'meta_query' => [
+            [
+              'key' => 'concert_date',
+              'value' => $today,
+              'compare' => '>='
+            ]
+          ]
+        ]);
+
+        if ($query->have_posts()) :
+        ?>
         <table class="tour-table">
           <thead>
             <tr>
@@ -45,27 +68,6 @@
           <tbody>
 
             <?php
-            $today = date('Ymd');
-
-            $args = [
-              'post_type' => 'concert',
-              'posts_per_page' => -1,
-              'meta_key' => 'concert_date',
-              'orderby' => 'meta_value_num',
-              'order' => 'ASC',
-              'meta_type' => 'NUMERIC',
-              'meta_query' => [
-                [
-                  'key' => 'concert_date',
-                  'value' => $today,
-                  'compare' => '>='
-                ]
-              ]
-            ];
-
-            $query = new WP_Query($args);
-
-            if ($query->have_posts()) :
               while ($query->have_posts()) : $query->the_post();
 
                 $raw_date = get_field('concert_date');
@@ -107,11 +109,13 @@
             <?php
               endwhile;
               wp_reset_postdata();
-            endif;
             ?>
 
           </tbody>
         </table>
+        <?php else : ?>
+          <p class="tour-empty">Pas de date prévue pour le moment.</p>
+        <?php endif; ?>
       </div>
     </div>
   </section>
