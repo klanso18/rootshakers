@@ -15,6 +15,7 @@ $rootshakers_includes = [
   'inc/setup.php',
   'inc/assets.php',
   'inc/post-types.php',
+  'inc/acf.php',
   'inc/security.php',
 ];
 

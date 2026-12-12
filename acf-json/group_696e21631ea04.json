@@ -1,0 +1,105 @@
+{
+    "key": "group_696e21631ea04",
+    "title": "Concert",
+    "fields": [
+        {
+            "key": "field_696e21634c431",
+            "label": "Date du concert",
+            "name": "concert_date",
+            "aria-label": "",
+            "type": "date_picker",
+            "instructions": "Les concerts passés disparaissent automatiquement du site.",
+            "required": 1,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "",
+                "class": "",
+                "id": ""
+            },
+            "display_format": "d/m/Y",
+            "return_format": "Ymd",
+            "first_day": 1,
+            "default_to_current_date": 0,
+            "allow_in_bindings": 0
+        },
+        {
+            "key": "field_696e22e64c432",
+            "label": "Ville",
+            "name": "concert_city",
+            "aria-label": "",
+            "type": "text",
+            "instructions": "",
+            "required": 1,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "",
+                "class": "",
+                "id": ""
+            },
+            "default_value": "",
+            "maxlength": "",
+            "allow_in_bindings": 0,
+            "placeholder": "Ex : Bordeaux",
+            "prepend": "",
+            "append": ""
+        },
+        {
+            "key": "field_696e233b4c433",
+            "label": "Salle",
+            "name": "concert_venue",
+            "aria-label": "",
+            "type": "text",
+            "instructions": "",
+            "required": 1,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "",
+                "class": "",
+                "id": ""
+            },
+            "default_value": "",
+            "maxlength": "",
+            "allow_in_bindings": 0,
+            "placeholder": "Ex : Le Rocher de Palmer",
+            "prepend": "",
+            "append": ""
+        },
+        {
+            "key": "field_696e2559f2258",
+            "label": "Lien billetterie",
+            "name": "concert_link",
+            "aria-label": "",
+            "type": "link",
+            "instructions": "Facultatif. Le texte du lien est affiché sur le site (« Tickets » s'il est vide).",
+            "required": 0,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "",
+                "class": "",
+                "id": ""
+            },
+            "return_format": "array",
+            "allow_in_bindings": 0
+        }
+    ],
+    "location": [
+        [
+            {
+                "param": "post_type",
+                "operator": "==",
+                "value": "concert"
+            }
+        ]
+    ],
+    "menu_order": 0,
+    "position": "normal",
+    "style": "default",
+    "label_placement": "top",
+    "instruction_placement": "label",
+    "hide_on_screen": "",
+    "active": true,
+    "description": "",
+    "show_in_rest": 0,
+    "display_title": "",
+    "modified": 1796763819
+}
