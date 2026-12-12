@@ -64,12 +64,92 @@ h2 {
   color: #000;
 }
 
+/* Header: inner pages only (the front page has its own hero) */
 .site-header {
-  position: fixed;
-  top: 0;
-  width: 100%;
-  background: black;
-  z-index: 1000;
+  background: #000;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.15);
+}
+
+.site-header__inner {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 1rem clamp(1.5rem, 5vw, 4rem);
+}
+
+.site-header .custom-logo {
+  display: block;
+  height: 32px;
+  width: auto;
+}
+
+.site-header__title {
+  color: #fff;
+  font-family: "DM Serif Display", serif;
+  font-size: 1.5rem;
+  text-decoration: none;
+}
+
+/* Content pages: page.php, index.php, 404.php */
+.site-main--content {
+  color: #fff;
+  padding-block: clamp(2.5rem, 6vw, 5rem);
+  min-height: 60vh;
+}
+
+.content-container {
+  max-width: 70ch;
+  margin: 0 auto;
+  padding-inline: clamp(1.5rem, 5vw, 4rem);
+  line-height: 1.6;
+}
+
+.content-container--center {
+  text-align: center;
+}
+
+.content-container a {
+  color: #fff;
+}
+
+.entry + .entry {
+  margin-top: 3rem;
+}
+
+.entry__title {
+  font-family: "DM Serif Display", serif;
+  font-size: clamp(2rem, 5vw, 3rem);
+  line-height: 1.2;
+  margin: 0 0 1.5rem;
+}
+
+.entry__title a {
+  text-decoration: none;
+}
+
+.entry__content h2 {
+  font-size: 1.75rem;
+  margin: 2.5rem 0 1rem;
+}
+
+.entry__content h3 {
+  font-size: 1.25rem;
+  margin: 2rem 0 0.75rem;
+}
+
+.button {
+  display: inline-block;
+  padding: 0.75rem 1.5rem;
+  border: 1px solid #fff;
+  border-radius: 999px;
+  color: #fff;
+  text-decoration: none;
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.button:hover,
+.button:focus-visible {
+  background: #fff;
+  color: #000;
 }
 
 .hero {
