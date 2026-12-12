@@ -7,7 +7,7 @@
   <?php wp_head(); ?>
 </head>
 
-<body <?php body_class('home-page'); ?>>
+<body <?php body_class(); ?>>
   <?php wp_body_open(); ?>
 
   <header class="site-header">
