@@ -1,7 +1,7 @@
 /*
 Theme Name: MyTheme
-Author: TonNom
-Version: 1.0
+Author: Lansot
+Version: 1.1.0
 Text Domain: mytheme
 */
 
@@ -18,7 +18,7 @@ html body {
   font-family: 'Roboto', sans-serif;
 }
 
-body.home-page {
+body.home {
   background-color: #000;
   background:
     linear-gradient(
@@ -128,7 +128,7 @@ h2 {
 }
 
 @media (max-width: 1024px) {
-  body.home-page {
+  body.home {
     background-size: cover;
     background-position: center center;
   }
@@ -138,7 +138,7 @@ h2 {
   }
 
   .logo .custom-logo {
-    width: clamp(450px, 20vw, 220px);
+    width: min(450px, 80vw);
     height: auto;
   }
 
@@ -150,7 +150,7 @@ h2 {
 
 /* Mobile */
 @media (max-width: 600px) {
-  body.home-page {
+  body.home {
     background-size: cover;
     background-position: center bottom;
   }
@@ -160,7 +160,7 @@ h2 {
   }
 
   .logo .custom-logo {
-    width: clamp(350px, 20vw, 220px);
+    width: min(350px, 85vw);
     height: auto;
   }
 
@@ -231,6 +231,12 @@ h2 {
 .tour-table a {
   color: #ffffff;
   text-decoration: underline;
+}
+
+.tour-empty {
+  margin: 0;
+  color: #ffffff;
+  font-size: 1.125rem;
 }
 
 @media (max-width: 768px) {
