@@ -1,0 +1,278 @@
+{
+    "key": "group_69728294739f4",
+    "title": "Musique",
+    "fields": [
+        {
+            "key": "field_697282946ac17",
+            "label": "Morceau 1 : titre",
+            "name": "track_1_title",
+            "aria-label": "",
+            "type": "text",
+            "instructions": "",
+            "required": 0,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "",
+                "class": "",
+                "id": ""
+            },
+            "default_value": "",
+            "maxlength": "",
+            "allow_in_bindings": 0,
+            "placeholder": "",
+            "prepend": "",
+            "append": ""
+        },
+        {
+            "key": "field_69ab33023f20c",
+            "label": "Morceau 1 : fichier audio",
+            "name": "track_1_file",
+            "aria-label": "",
+            "type": "file",
+            "instructions": "MP3 de préférence, 20 Mo maximum.",
+            "required": 0,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "",
+                "class": "",
+                "id": ""
+            },
+            "return_format": "array",
+            "library": "all",
+            "min_size": "",
+            "max_size": 20,
+            "mime_types": "mp3, m4a, ogg",
+            "allow_in_bindings": 0
+        },
+        {
+            "key": "field_69ab372258070",
+            "label": "Morceau 2 : titre",
+            "name": "track_2_title",
+            "aria-label": "",
+            "type": "text",
+            "instructions": "",
+            "required": 0,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "",
+                "class": "",
+                "id": ""
+            },
+            "default_value": "",
+            "maxlength": "",
+            "allow_in_bindings": 0,
+            "placeholder": "",
+            "prepend": "",
+            "append": ""
+        },
+        {
+            "key": "field_69ab374558071",
+            "label": "Morceau 2 : fichier audio",
+            "name": "track_2_file",
+            "aria-label": "",
+            "type": "file",
+            "instructions": "MP3 de préférence, 20 Mo maximum.",
+            "required": 0,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "",
+                "class": "",
+                "id": ""
+            },
+            "return_format": "array",
+            "library": "all",
+            "min_size": "",
+            "max_size": 20,
+            "mime_types": "mp3, m4a, ogg",
+            "allow_in_bindings": 0
+        },
+        {
+            "key": "field_69b7fa88ecf68",
+            "label": "Morceau 3 : titre",
+            "name": "track_3_title",
+            "aria-label": "",
+            "type": "text",
+            "instructions": "",
+            "required": 0,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "",
+                "class": "",
+                "id": ""
+            },
+            "default_value": "",
+            "maxlength": "",
+            "allow_in_bindings": 0,
+            "placeholder": "",
+            "prepend": "",
+            "append": ""
+        },
+        {
+            "key": "field_69b7faa9ecf69",
+            "label": "Morceau 3 : fichier audio",
+            "name": "track_3_file",
+            "aria-label": "",
+            "type": "file",
+            "instructions": "MP3 de préférence, 20 Mo maximum.",
+            "required": 0,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "",
+                "class": "",
+                "id": ""
+            },
+            "return_format": "array",
+            "library": "all",
+            "min_size": "",
+            "max_size": 20,
+            "mime_types": "mp3, m4a, ogg",
+            "allow_in_bindings": 0
+        },
+        {
+            "key": "field_69b7fac2ecf6a",
+            "label": "Morceau 4 : titre",
+            "name": "track_4_title",
+            "aria-label": "",
+            "type": "text",
+            "instructions": "",
+            "required": 0,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "",
+                "class": "",
+                "id": ""
+            },
+            "default_value": "",
+            "maxlength": "",
+            "allow_in_bindings": 0,
+            "placeholder": "",
+            "prepend": "",
+            "append": ""
+        },
+        {
+            "key": "field_69b7fad4ecf6b",
+            "label": "Morceau 4 : fichier audio",
+            "name": "track_4_file",
+            "aria-label": "",
+            "type": "file",
+            "instructions": "MP3 de préférence, 20 Mo maximum.",
+            "required": 0,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "",
+                "class": "",
+                "id": ""
+            },
+            "return_format": "array",
+            "library": "all",
+            "min_size": "",
+            "max_size": 20,
+            "mime_types": "mp3, m4a, ogg",
+            "allow_in_bindings": 0
+        },
+        {
+            "key": "field_69b7fae0ecf6c",
+            "label": "Morceau 5 : titre",
+            "name": "track_5_title",
+            "aria-label": "",
+            "type": "text",
+            "instructions": "",
+            "required": 0,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "",
+                "class": "",
+                "id": ""
+            },
+            "default_value": "",
+            "maxlength": "",
+            "allow_in_bindings": 0,
+            "placeholder": "",
+            "prepend": "",
+            "append": ""
+        },
+        {
+            "key": "field_69b7faefecf6d",
+            "label": "Morceau 5 : fichier audio",
+            "name": "track_5_file",
+            "aria-label": "",
+            "type": "file",
+            "instructions": "MP3 de préférence, 20 Mo maximum.",
+            "required": 0,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "",
+                "class": "",
+                "id": ""
+            },
+            "return_format": "array",
+            "library": "all",
+            "min_size": "",
+            "max_size": 20,
+            "mime_types": "mp3, m4a, ogg",
+            "allow_in_bindings": 0
+        },
+        {
+            "key": "field_69b7faf9ecf6e",
+            "label": "Morceau 6 : titre",
+            "name": "track_6_title",
+            "aria-label": "",
+            "type": "text",
+            "instructions": "",
+            "required": 0,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "",
+                "class": "",
+                "id": ""
+            },
+            "default_value": "",
+            "maxlength": "",
+            "allow_in_bindings": 0,
+            "placeholder": "",
+            "prepend": "",
+            "append": ""
+        },
+        {
+            "key": "field_69b7fb01ecf6f",
+            "label": "Morceau 6 : fichier audio",
+            "name": "track_6_file",
+            "aria-label": "",
+            "type": "file",
+            "instructions": "MP3 de préférence, 20 Mo maximum.",
+            "required": 0,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "",
+                "class": "",
+                "id": ""
+            },
+            "return_format": "array",
+            "library": "all",
+            "min_size": "",
+            "max_size": 20,
+            "mime_types": "mp3, m4a, ogg",
+            "allow_in_bindings": 0
+        }
+    ],
+    "location": [
+        [
+            {
+                "param": "page_type",
+                "operator": "==",
+                "value": "front_page"
+            }
+        ]
+    ],
+    "menu_order": 0,
+    "position": "normal",
+    "style": "default",
+    "label_placement": "top",
+    "instruction_placement": "label",
+    "hide_on_screen": "",
+    "active": true,
+    "description": "6 morceaux maximum. Un morceau s'affiche seulement si son titre ET son fichier sont renseignés.",
+    "show_in_rest": 0,
+    "display_title": "",
+    "modified": 1797065267
+}
