@@ -18,7 +18,7 @@ $tracks = $args['tracks'] ?? [];
 ?>
 <section id="music" class="section section-light">
   <div class="container">
-    <h2>Music</h2>
+    <h2>Musique</h2>
     <div class="wrapper">
       <div class="flex-col">
         <ul class="playlist">
