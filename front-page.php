@@ -33,9 +33,7 @@ get_header();
     'images' => get_post_gallery_images($rootshakers_page_id),
   ]);
 
-  get_template_part('template-parts/front/contact', null, [
-    'email' => (string) get_field('contact_email', $rootshakers_page_id),
-  ]);
+  // Contact and social links are in footer.php (shown on every page).
   ?>
 </main>
 

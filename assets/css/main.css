@@ -68,9 +68,11 @@
   --gutter: clamp(1.25rem, 4vw, 2.5rem);
   --space-section: clamp(4rem, 9vw, 7rem);
   --radius: 2px;
+  --nav-h: 72px;
+  /* WordPress sets this variable when the admin bar is shown (logged-in users) */
+  --admin-bar: var(--wp-admin--admin-bar--height, 0px);
 
   /* Stacking order */
-  --z-social: 100;
   --z-header: 500;
   --z-modal: 1000;
 
@@ -144,7 +146,8 @@ p {
 
 section {
   padding-block: var(--space-section);
-  scroll-margin-top: 1rem;
+  /* Anchors land below the sticky navigation */
+  scroll-margin-top: calc(var(--nav-h) + var(--admin-bar));
 }
 
 .section-dark {
@@ -213,50 +216,168 @@ section {
   color: var(--color-text);
 }
 
-/* Header (inner pages) */
-.site-header {
-  background-color: var(--color-bg);
+/* Site navigation (header.php) */
+.site-nav {
+  position: sticky;
+  top: var(--admin-bar);
+  z-index: var(--z-header);
+  height: var(--nav-h);
+  background-color: rgba(15, 14, 14, 0.96);
   border-bottom: 1px solid var(--color-line);
+  transition: background-color 0.25s ease, border-color 0.25s ease;
 }
 
-.site-header__inner {
+/* Front page, while the hero is visible (toggled by main.js) */
+.site-nav.is-transparent {
+  background-color: transparent;
+  border-color: transparent;
+}
+
+.site-nav__inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.5rem;
+  height: 100%;
   max-width: var(--wrap);
   margin-inline: auto;
-  padding: 1.25rem var(--gutter);
+  padding-inline: var(--gutter);
 }
 
-.site-header .custom-logo {
+.site-nav__brand {
   display: block;
-  height: 20px;
-  width: auto;
-}
-
-.site-header__title {
   font-family: var(--font-display);
   font-weight: 600;
   font-size: var(--text-h3);
   text-transform: uppercase;
   text-decoration: none;
+  line-height: 1;
 }
 
-/* Social icons (fixed for now; they move to the footer in step B) */
-.social-icons-container {
-  position: fixed;
-  right: 20px;
-  bottom: 20px;
-  z-index: var(--z-social);
-}
-
-.social-icons {
-  display: flex;
-  flex-direction: column;
-  gap: 5px;
-}
-
-.social-icon {
+.site-nav__logo {
   display: block;
-  width: 40px;
-  height: 40px;
+  height: 20px;
+  width: auto;
+}
+
+.site-nav__panel {
+  display: flex;
+  align-items: center;
+  gap: 1.75rem;
+}
+
+.site-nav__links {
+  display: flex;
+  gap: 1.75rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.site-nav__links a {
+  padding-block: 0.4rem;
+  border-bottom: 2px solid transparent;
+  font-size: 0.9375rem;
+  font-weight: 500;
+  text-decoration: none;
+}
+
+.site-nav__links a:hover,
+.site-nav__links .current-menu-item > a {
+  border-bottom-color: var(--color-accent);
+}
+
+.site-nav__cta {
+  min-height: 40px;
+  padding-inline: 1.1rem;
+}
+
+.site-nav__toggle {
+  display: none;
+}
+
+/* The transparent bar sits on top of the hero */
+.home .hero {
+  margin-top: calc(var(--nav-h) * -1);
+}
+
+@media (max-width: 53.99rem) {
+  .site-nav__toggle {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 44px;
+    height: 44px;
+    margin-right: -10px;
+    padding: 0;
+    border: 0;
+    background: none;
+    color: var(--color-text);
+    cursor: pointer;
+  }
+
+  .site-nav__toggle .icon--close,
+  .site-nav.is-open .site-nav__toggle .icon--menu {
+    display: none;
+  }
+
+  .site-nav.is-open .site-nav__toggle .icon--close {
+    display: block;
+  }
+
+  .site-nav.is-open {
+    background-color: var(--color-bg);
+    border-color: var(--color-line);
+  }
+
+  .site-nav__panel {
+    position: absolute;
+    top: var(--nav-h);
+    left: 0;
+    right: 0;
+    display: none;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0;
+    height: calc(100dvh - var(--nav-h) - var(--admin-bar));
+    padding: 1rem var(--gutter) 2rem;
+    overflow-y: auto;
+    background-color: var(--color-bg);
+  }
+
+  .site-nav.is-open .site-nav__panel {
+    display: flex;
+  }
+
+  .site-nav__links {
+    flex-direction: column;
+    gap: 0;
+  }
+
+  .site-nav__links li {
+    border-bottom: 1px solid var(--color-line);
+  }
+
+  .site-nav__links a {
+    display: block;
+    padding-block: 1rem;
+    border: 0;
+    font-family: var(--font-display);
+    font-size: 1.75rem;
+    font-weight: 600;
+    text-transform: uppercase;
+  }
+
+  .site-nav__cta {
+    justify-content: center;
+    min-height: 52px;
+    margin-top: 1.5rem;
+  }
+
+  /* Prevent the page from scrolling behind the open menu */
+  body.has-menu-open {
+    overflow: hidden;
+  }
 }
 
 /* Gallery modal */
@@ -441,30 +562,90 @@ body.home {
   transform: scale(1.03);
 }
 
-/* Contact */
-.contact-section {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: space-between;
-  gap: 1rem;
-  padding: 2.5rem var(--gutter);
+/* Contact (footer.php, every page) */
+.contact {
   border-top: 1px solid var(--color-line);
 }
 
-.contact-email {
+.contact__intro {
+  color: var(--color-muted);
+}
+
+.contact__email {
+  display: inline-block;
   font-family: var(--font-display);
   font-weight: 600;
-  font-size: clamp(1.25rem, 3vw, 2rem);
+  font-size: clamp(1.5rem, 4vw, 2.5rem);
   letter-spacing: 0.02em;
   text-decoration: none;
   overflow-wrap: anywhere;
 }
 
-.contact-email:hover {
+.contact__email:hover {
   text-decoration: underline;
   text-decoration-color: var(--color-accent);
   text-underline-offset: 6px;
+}
+
+/* Footer */
+.site-footer {
+  padding-block: 2rem;
+  border-top: 1px solid var(--color-line);
+  color: var(--color-muted);
+  font-size: 0.9375rem;
+}
+
+.site-footer__inner {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.25rem 2rem;
+}
+
+.site-footer__socials,
+.site-footer__links {
+  display: flex;
+  flex-wrap: wrap;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.site-footer__socials {
+  gap: 0.5rem;
+}
+
+.site-footer__socials a {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border: 1px solid var(--color-line);
+  border-radius: 50%;
+  color: var(--color-text);
+}
+
+.site-footer__socials a:hover {
+  border-color: var(--color-text);
+}
+
+.site-footer__links {
+  gap: 0.5rem 1.5rem;
+}
+
+.site-footer__links a {
+  color: var(--color-muted);
+  text-decoration: none;
+}
+
+.site-footer__links a:hover {
+  color: var(--color-text);
+  text-decoration: underline;
+}
+
+.site-footer__copy {
+  margin: 0;
 }
 
 /* ==========================================================================
@@ -518,7 +699,8 @@ body.home {
    8. Utilities
    ========================================================================== */
 
-.visually-hidden {
+.visually-hidden,
+.visually-hidden-focusable:not(:focus):not(:focus-within) {
   position: absolute;
   width: 1px;
   height: 1px;
@@ -528,6 +710,22 @@ body.home {
   clip: rect(0, 0, 0, 0);
   white-space: nowrap;
   border: 0;
+}
+
+/* "Aller au contenu" link: first focusable element, visible on keyboard focus */
+.skip-link {
+  position: absolute;
+  top: calc(var(--admin-bar) + 0.5rem);
+  left: 0.5rem;
+  z-index: calc(var(--z-header) + 1);
+  padding: 0.75rem 1rem;
+  background-color: var(--color-text);
+  color: var(--color-bg);
+  font-weight: 600;
+}
+
+.icon {
+  display: block;
 }
 
 /* ==========================================================================

@@ -16,7 +16,7 @@ if (! defined('ABSPATH')) {
 
 $tracks = $args['tracks'] ?? [];
 ?>
-<section id="music" class="section section-light">
+<section id="musique" class="section section-light">
   <div class="container">
     <h2 class="section-title">Musique</h2>
     <div class="wrapper">

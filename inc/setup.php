@@ -19,4 +19,10 @@ add_action('after_setup_theme', function (): void {
   ]);
   add_theme_support('title-tag');
   add_theme_support('post-thumbnails');
+
+  // Menus managed by the admin in Appearance > Menus.
+  register_nav_menus([
+    'primary' => 'Menu principal (barre du haut)',
+    'footer' => 'Pied de page (liens légaux)',
+  ]);
 });

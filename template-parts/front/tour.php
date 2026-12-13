@@ -16,7 +16,7 @@ if (! defined('ABSPATH')) {
 
 $concerts = $args['concerts'] ?? [];
 ?>
-<section id="tour" class="section section-dark">
+<section id="concerts" class="section section-dark">
   <div class="container">
     <h2 class="section-title">Concerts</h2>
     <div class="wrapper">
