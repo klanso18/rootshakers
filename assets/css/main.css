@@ -1,0 +1,597 @@
+/**
+ * Rootshakers — main stylesheet.
+ *
+ * 1. Fonts
+ * 2. Tokens (colors, type, spacing, layers)
+ * 3. Base
+ * 4. Layout
+ * 5. Components
+ * 6. Front page sections
+ * 7. Content pages (page.php, index.php, 404.php)
+ * 8. Utilities
+ * 9. Reduced motion
+ *
+ * No cascade layers (@layer): WordPress prints its own unlayered CSS
+ * (block library, global styles), which would always win over layered rules.
+ * Keep selectors flat (one class) so rules stay easy to override.
+ */
+
+/* ==========================================================================
+   1. Fonts (self-hosted, see assets/fonts/README.md)
+   ========================================================================== */
+
+@font-face {
+  font-family: "Oswald";
+  src: url("../fonts/oswald-latin-var.woff2") format("woff2");
+  font-weight: 500 600;
+  font-style: normal;
+  font-display: swap;
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+@font-face {
+  font-family: "Inter";
+  src: url("../fonts/inter-latin-var.woff2") format("woff2");
+  font-weight: 400 600;
+  font-style: normal;
+  font-display: swap;
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+/* ==========================================================================
+   2. Tokens
+   ========================================================================== */
+
+:root {
+  /* Colors — from the logo and the press book. Contrast on --color-bg:
+     text 16.5:1, muted 7.6:1, accent 3.3:1 (large titles, rules and buttons only). */
+  --color-bg: #0f0e0e;
+  --color-surface: #1c1a1a;
+  --color-line: #2e2a29;
+  --color-text: #f2ede4;
+  --color-muted: #a8a29a;
+  --color-accent: #bd302f;
+  --color-accent-hover: #d23a38;
+
+  /* Type */
+  --font-display: "Oswald", "Arial Narrow", sans-serif;
+  --font-body: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --text-sm: 0.875rem;
+  --text-base: 1.0625rem;
+  --text-lg: 1.1875rem;
+  --text-h3: 1.5rem;
+  --text-h2: clamp(2.25rem, 5vw, 3.5rem);
+  --text-h1: clamp(2.75rem, 8vw, 5.5rem);
+
+  /* Spacing and layout */
+  --wrap: 1120px;
+  --gutter: clamp(1.25rem, 4vw, 2.5rem);
+  --space-section: clamp(4rem, 9vw, 7rem);
+  --radius: 2px;
+
+  /* Stacking order */
+  --z-social: 100;
+  --z-header: 500;
+  --z-modal: 1000;
+
+  color-scheme: dark;
+}
+
+/* ==========================================================================
+   3. Base
+   ========================================================================== */
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  background-color: var(--color-bg);
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  background-color: var(--color-bg);
+  color: var(--color-text);
+  font-family: var(--font-body);
+  font-size: var(--text-base);
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+}
+
+img {
+  max-width: 100%;
+  height: auto;
+}
+
+a {
+  color: inherit;
+}
+
+h1,
+h2,
+h3 {
+  font-family: var(--font-display);
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.02em;
+  line-height: 1.1;
+  text-wrap: balance;
+  margin: 0;
+}
+
+p {
+  margin: 0 0 1rem;
+}
+
+:focus-visible {
+  outline: 2px solid var(--color-text);
+  outline-offset: 3px;
+}
+
+/* ==========================================================================
+   4. Layout
+   ========================================================================== */
+
+.container {
+  max-width: var(--wrap);
+  margin-inline: auto;
+  padding-inline: var(--gutter);
+}
+
+section {
+  padding-block: var(--space-section);
+  scroll-margin-top: 1rem;
+}
+
+.section-dark {
+  background-color: var(--color-bg);
+}
+
+/* Formerly light grey: now a dark surface to keep the page in one tone */
+.section-light {
+  background-color: var(--color-surface);
+}
+
+.wrapper {
+  overflow-x: auto;
+}
+
+/* ==========================================================================
+   5. Components
+   ========================================================================== */
+
+/* Section title with the press book motif: a short red rule above */
+.section-title {
+  position: relative;
+  padding-top: 1.25rem;
+  margin-bottom: 2.5rem;
+  font-size: var(--text-h2);
+}
+
+.section-title::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 56px;
+  height: 4px;
+  background-color: var(--color-accent);
+}
+
+/* Button */
+.button {
+  display: inline-flex;
+  align-items: center;
+  min-height: 48px;
+  padding: 0 1.4rem;
+  border: 1px solid var(--color-text);
+  border-radius: var(--radius);
+  color: var(--color-text);
+  font-weight: 600;
+  font-size: 0.9375rem;
+  text-decoration: none;
+  transition: background-color 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+}
+
+.button:hover {
+  background-color: var(--color-text);
+  color: var(--color-bg);
+}
+
+.button--accent {
+  background-color: var(--color-accent);
+  border-color: var(--color-accent);
+}
+
+.button--accent:hover {
+  background-color: var(--color-accent-hover);
+  border-color: var(--color-accent-hover);
+  color: var(--color-text);
+}
+
+/* Header (inner pages) */
+.site-header {
+  background-color: var(--color-bg);
+  border-bottom: 1px solid var(--color-line);
+}
+
+.site-header__inner {
+  max-width: var(--wrap);
+  margin-inline: auto;
+  padding: 1.25rem var(--gutter);
+}
+
+.site-header .custom-logo {
+  display: block;
+  height: 20px;
+  width: auto;
+}
+
+.site-header__title {
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: var(--text-h3);
+  text-transform: uppercase;
+  text-decoration: none;
+}
+
+/* Social icons (fixed for now; they move to the footer in step B) */
+.social-icons-container {
+  position: fixed;
+  right: 20px;
+  bottom: 20px;
+  z-index: var(--z-social);
+}
+
+.social-icons {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.social-icon {
+  display: block;
+  width: 40px;
+  height: 40px;
+}
+
+/* Gallery modal */
+.image-modal {
+  display: none;
+  position: fixed;
+  inset: 0;
+  z-index: var(--z-modal);
+  align-items: center;
+  justify-content: center;
+  background-color: rgba(15, 14, 14, 0.94);
+}
+
+.modal-content {
+  max-width: 90%;
+  max-height: 90%;
+  animation: zoom 0.3s ease;
+}
+
+.modal-close {
+  position: absolute;
+  top: 1.5rem;
+  right: 2rem;
+  font-size: 2.5rem;
+  line-height: 1;
+  color: var(--color-text);
+  cursor: pointer;
+}
+
+@keyframes zoom {
+  from { transform: scale(0.95); opacity: 0; }
+  to { transform: scale(1); opacity: 1; }
+}
+
+/* ==========================================================================
+   6. Front page sections
+   ========================================================================== */
+
+/* Hero (replaced in step D) */
+body.home {
+  background:
+    linear-gradient(to bottom, rgba(15, 14, 14, 0.6) 0%, rgba(15, 14, 14, 0.85) 60%, var(--color-bg) 100%),
+    url("../mic-bg.jpg") top center / contain no-repeat,
+    var(--color-bg);
+}
+
+.hero {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 100vh;
+  padding-block: 0;
+}
+
+.band {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  z-index: 1;
+  transform: translate(-50%, -105%);
+  pointer-events: none;
+}
+
+.band-img {
+  width: clamp(200px, 25vw, 500px);
+  border-bottom: 1px solid rgba(242, 237, 228, 0.5);
+}
+
+.logo {
+  position: relative;
+  z-index: 2;
+  margin-top: 3rem;
+}
+
+.logo .custom-logo {
+  display: block;
+  height: clamp(40px, 5vw, 60px);
+  width: auto;
+  transition: transform 0.3s ease;
+}
+
+.logo .custom-logo:hover {
+  transform: scale(1.05);
+}
+
+/* Concerts (table replaced by rows in step D) */
+.tour-table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.tour-table th,
+.tour-table td {
+  padding: 1rem 0.75rem;
+  border-bottom: 1px solid var(--color-line);
+  text-align: left;
+  white-space: nowrap;
+}
+
+.tour-table th {
+  color: var(--color-muted);
+  font-weight: 500;
+  font-size: var(--text-sm);
+}
+
+.tour-table a {
+  color: var(--color-text);
+  text-decoration-color: var(--color-accent);
+  text-decoration-thickness: 2px;
+  text-underline-offset: 4px;
+}
+
+.tour-empty {
+  margin: 0;
+  font-size: var(--text-lg);
+}
+
+/* Music */
+.flex-col {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+}
+
+.playlist {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  border-top: 1px solid var(--color-line);
+}
+
+.playlist li {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 1rem 0.25rem;
+  border-bottom: 1px solid var(--color-line);
+  font-weight: 500;
+  cursor: pointer;
+  transition: background-color 0.15s ease;
+}
+
+.playlist li:hover {
+  background-color: rgba(242, 237, 228, 0.04);
+}
+
+/* The PNG icon is black: invert it on the dark background (replaced by an SVG in step D) */
+.play-icon {
+  width: 12px;
+  height: auto;
+  filter: invert(1);
+}
+
+#audio-player {
+  width: 100%;
+  margin-top: 1.5rem;
+}
+
+/* Gallery: no inner scroll box any more */
+.gallery-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.5rem;
+}
+
+.gallery-card {
+  aspect-ratio: 1;
+  overflow: hidden;
+}
+
+.gallery-card img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  cursor: zoom-in;
+  transition: transform 0.4s ease;
+}
+
+.gallery-card:hover img {
+  transform: scale(1.03);
+}
+
+/* Contact */
+.contact-section {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 2.5rem var(--gutter);
+  border-top: 1px solid var(--color-line);
+}
+
+.contact-email {
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: clamp(1.25rem, 3vw, 2rem);
+  letter-spacing: 0.02em;
+  text-decoration: none;
+  overflow-wrap: anywhere;
+}
+
+.contact-email:hover {
+  text-decoration: underline;
+  text-decoration-color: var(--color-accent);
+  text-underline-offset: 6px;
+}
+
+/* ==========================================================================
+   7. Content pages
+   ========================================================================== */
+
+.site-main--content {
+  min-height: 60vh;
+  padding-block: clamp(3rem, 7vw, 5rem);
+}
+
+.content-container {
+  max-width: 70ch;
+  margin-inline: auto;
+  padding-inline: var(--gutter);
+}
+
+.content-container--center {
+  text-align: center;
+}
+
+.content-container a {
+  text-decoration-color: var(--color-accent);
+  text-underline-offset: 3px;
+}
+
+.entry + .entry {
+  margin-top: 3rem;
+}
+
+.entry__title {
+  margin-bottom: 1.5rem;
+  font-size: clamp(2.25rem, 6vw, 3.5rem);
+}
+
+.entry__title a {
+  text-decoration: none;
+}
+
+.entry__content h2 {
+  margin: 2.5rem 0 1rem;
+  font-size: 1.75rem;
+}
+
+.entry__content h3 {
+  margin: 2rem 0 0.75rem;
+  font-size: 1.25rem;
+}
+
+/* ==========================================================================
+   8. Utilities
+   ========================================================================== */
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* ==========================================================================
+   Responsive (mobile-first would be the target: done component by component in step D)
+   ========================================================================== */
+
+@media (max-width: 64rem) {
+  body.home {
+    background-size: cover;
+    background-position: center;
+  }
+
+  .logo {
+    margin-top: 2rem;
+  }
+
+  .logo .custom-logo {
+    width: min(450px, 80vw);
+    height: auto;
+  }
+
+  .band-img {
+    width: clamp(280px, 50vw, 600px);
+  }
+
+  .gallery-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 40rem) {
+  body.home {
+    background-position: center bottom;
+  }
+
+  .logo .custom-logo {
+    width: min(350px, 85vw);
+  }
+
+  .band-img {
+    width: 60vw;
+  }
+
+  .tour-table th,
+  .tour-table td {
+    padding: 0.75rem 0.5rem;
+    font-size: var(--text-sm);
+  }
+}
+
+/* ==========================================================================
+   9. Reduced motion
+   ========================================================================== */
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

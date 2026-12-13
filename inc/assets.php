@@ -1,7 +1,7 @@
 <?php
 
 /**
- * Front-end styles and scripts.
+ * Front-end styles, scripts and fonts.
  *
  * @package MyTheme
  */
@@ -23,17 +23,10 @@ function rootshakers_asset_version(string $relative_path): string
 
 add_action('wp_enqueue_scripts', function (): void {
   wp_enqueue_style(
-    'google-fonts',
-    'https://fonts.googleapis.com/css2?family=Roboto:wght@400;700&family=DM+Serif+Display:ital@0;1&display=swap',
+    'mytheme-main',
+    get_theme_file_uri('assets/css/main.css'),
     [],
-    null
-  );
-
-  wp_enqueue_style(
-    'mytheme-style',
-    get_theme_file_uri('style.css'),
-    ['google-fonts'],
-    rootshakers_asset_version('style.css')
+    rootshakers_asset_version('assets/css/main.css')
   );
 
   wp_enqueue_script(
@@ -44,3 +37,17 @@ add_action('wp_enqueue_scripts', function (): void {
     ['in_footer' => true]
   );
 });
+
+/**
+ * Preload the self-hosted fonts: the browser fetches them in parallel with
+ * the CSS instead of discovering them only after parsing it.
+ * `crossorigin` is required for fonts, even on the same domain.
+ */
+add_action('wp_head', function (): void {
+  foreach (['oswald-latin-var.woff2', 'inter-latin-var.woff2'] as $font) {
+    printf(
+      '<link rel="preload" href="%s" as="font" type="font/woff2" crossorigin>' . "\n",
+      esc_url(get_theme_file_uri('assets/fonts/' . $font))
+    );
+  }
+}, 1);
