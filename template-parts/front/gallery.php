@@ -16,7 +16,7 @@ if (! defined('ABSPATH')) {
 
 $images = $args['images'] ?? [];
 ?>
-<section id="gallery" class="section section-dark">
+<section id="galerie" class="section section-dark">
   <div class="container">
     <h2 class="section-title">Galerie</h2>
     <div class="wrapper">
