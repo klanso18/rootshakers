@@ -18,7 +18,7 @@ $concerts = $args['concerts'] ?? [];
 ?>
 <section id="tour" class="section section-dark">
   <div class="container">
-    <h2>Concerts</h2>
+    <h2 class="section-title">Concerts</h2>
     <div class="wrapper">
       <?php if ($concerts) : ?>
         <table class="tour-table">

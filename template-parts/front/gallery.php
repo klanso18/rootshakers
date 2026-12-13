@@ -18,7 +18,7 @@ $images = $args['images'] ?? [];
 ?>
 <section id="gallery" class="section section-dark">
   <div class="container">
-    <h2>Galerie</h2>
+    <h2 class="section-title">Galerie</h2>
     <div class="wrapper">
       <?php if ($images) : ?>
         <div class="gallery-grid">
