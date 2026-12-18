@@ -379,3 +379,72 @@ function rootshakers_get_press_data(int $page_id): array
     'logo_id' => $logo,
   ];
 }
+
+/**
+ * French abbreviated month name (the site is French only: no dependency
+ * on the installed translation files).
+ */
+function rootshakers_month_abbr(int $month): string
+{
+  $months = [1 => 'janv.', 'févr.', 'mars', 'avr.', 'mai', 'juin', 'juil.', 'août', 'sept.', 'oct.', 'nov.', 'déc.'];
+
+  return $months[$month] ?? '';
+}
+
+/**
+ * schema.org MusicEvent data for the upcoming concerts (JSON-LD).
+ *
+ * @param array $concerts See rootshakers_get_upcoming_concerts().
+ * @return array<string, mixed>
+ * @link https://developers.google.com/search/docs/appearance/structured-data/event
+ */
+function rootshakers_concerts_schema(array $concerts): array
+{
+  $performer = ['@type' => 'MusicGroup', 'name' => 'Rootshakers', 'url' => home_url('/')];
+  $events = [];
+
+  foreach ($concerts as $concert) {
+    if (! $concert['date'] || $concert['city'] === '') {
+      continue; // startDate and location are required by Google.
+    }
+
+    $event = [
+      '@type' => 'MusicEvent',
+      'name' => $concert['title'] !== '' ? wp_strip_all_tags($concert['title']) : 'Rootshakers à ' . $concert['city'],
+      'startDate' => $concert['date']->format('Y-m-d'),
+      'eventStatus' => 'https://schema.org/EventScheduled',
+      'eventAttendanceMode' => 'https://schema.org/OfflineEventAttendanceMode',
+      'location' => [
+        '@type' => 'Place',
+        'name' => $concert['venue'] !== '' ? $concert['venue'] : $concert['city'],
+        'address' => [
+          '@type' => 'PostalAddress',
+          'addressLocality' => $concert['city'],
+          'addressCountry' => 'FR',
+        ],
+      ],
+      'performer' => $performer,
+    ];
+
+    if ($concert['link']) {
+      $event['offers'] = ['@type' => 'Offer', 'url' => $concert['link']['url']];
+    }
+
+    $events[] = $event;
+  }
+
+  return ['@context' => 'https://schema.org', '@graph' => $events];
+}
+
+/**
+ * Attachment IDs of the first gallery (block or shortcode) of a page.
+ *
+ * @return int[]
+ */
+function rootshakers_get_gallery_ids(int $page_id): array
+{
+  $gallery = get_post_gallery($page_id, false);
+  $ids = is_array($gallery) && ! empty($gallery['ids']) ? explode(',', (string) $gallery['ids']) : [];
+
+  return array_values(array_filter(array_map('intval', $ids), 'wp_attachment_is_image'));
+}

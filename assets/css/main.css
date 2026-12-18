@@ -150,17 +150,9 @@ section {
   scroll-margin-top: calc(var(--nav-h) + var(--admin-bar));
 }
 
-.section-dark {
-  background-color: var(--color-bg);
-}
-
-/* Formerly light grey: now a dark surface to keep the page in one tone */
-.section-light {
+/* Alternate sections on a slightly lighter surface */
+.section--surface {
   background-color: var(--color-surface);
-}
-
-.wrapper {
-  overflow-x: auto;
 }
 
 /* ==========================================================================
@@ -380,188 +372,6 @@ section {
   }
 }
 
-/* Gallery modal */
-.image-modal {
-  display: none;
-  position: fixed;
-  inset: 0;
-  z-index: var(--z-modal);
-  align-items: center;
-  justify-content: center;
-  background-color: rgba(15, 14, 14, 0.94);
-}
-
-.modal-content {
-  max-width: 90%;
-  max-height: 90%;
-  animation: zoom 0.3s ease;
-}
-
-.modal-close {
-  position: absolute;
-  top: 1.5rem;
-  right: 2rem;
-  font-size: 2.5rem;
-  line-height: 1;
-  color: var(--color-text);
-  cursor: pointer;
-}
-
-@keyframes zoom {
-  from { transform: scale(0.95); opacity: 0; }
-  to { transform: scale(1); opacity: 1; }
-}
-
-/* ==========================================================================
-   6. Front page sections
-   ========================================================================== */
-
-/* Hero (replaced in step D) */
-body.home {
-  background:
-    linear-gradient(to bottom, rgba(15, 14, 14, 0.6) 0%, rgba(15, 14, 14, 0.85) 60%, var(--color-bg) 100%),
-    url("../mic-bg.jpg") top center / contain no-repeat,
-    var(--color-bg);
-}
-
-.hero {
-  position: relative;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  height: 100vh;
-  padding-block: 0;
-}
-
-.band {
-  position: absolute;
-  top: 50%;
-  left: 50%;
-  z-index: 1;
-  transform: translate(-50%, -105%);
-  pointer-events: none;
-}
-
-.band-img {
-  width: clamp(200px, 25vw, 500px);
-  border-bottom: 1px solid rgba(242, 237, 228, 0.5);
-}
-
-.logo {
-  position: relative;
-  z-index: 2;
-  margin-top: 3rem;
-}
-
-.logo .custom-logo {
-  display: block;
-  height: clamp(40px, 5vw, 60px);
-  width: auto;
-  transition: transform 0.3s ease;
-}
-
-.logo .custom-logo:hover {
-  transform: scale(1.05);
-}
-
-/* Concerts (table replaced by rows in step D) */
-.tour-table {
-  width: 100%;
-  border-collapse: collapse;
-}
-
-.tour-table th,
-.tour-table td {
-  padding: 1rem 0.75rem;
-  border-bottom: 1px solid var(--color-line);
-  text-align: left;
-  white-space: nowrap;
-}
-
-.tour-table th {
-  color: var(--color-muted);
-  font-weight: 500;
-  font-size: var(--text-sm);
-}
-
-.tour-table a {
-  color: var(--color-text);
-  text-decoration-color: var(--color-accent);
-  text-decoration-thickness: 2px;
-  text-underline-offset: 4px;
-}
-
-.tour-empty {
-  margin: 0;
-  font-size: var(--text-lg);
-}
-
-/* Music */
-.flex-col {
-  display: flex;
-  flex-direction: column;
-  width: 100%;
-}
-
-.playlist {
-  list-style: none;
-  margin: 0;
-  padding: 0;
-  border-top: 1px solid var(--color-line);
-}
-
-.playlist li {
-  display: flex;
-  align-items: center;
-  gap: 0.75rem;
-  padding: 1rem 0.25rem;
-  border-bottom: 1px solid var(--color-line);
-  font-weight: 500;
-  cursor: pointer;
-  transition: background-color 0.15s ease;
-}
-
-.playlist li:hover {
-  background-color: rgba(242, 237, 228, 0.04);
-}
-
-/* The PNG icon is black: invert it on the dark background (replaced by an SVG in step D) */
-.play-icon {
-  width: 12px;
-  height: auto;
-  filter: invert(1);
-}
-
-#audio-player {
-  width: 100%;
-  margin-top: 1.5rem;
-}
-
-/* Gallery: no inner scroll box any more */
-.gallery-grid {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 0.5rem;
-}
-
-.gallery-card {
-  aspect-ratio: 1;
-  overflow: hidden;
-}
-
-.gallery-card img {
-  display: block;
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  cursor: zoom-in;
-  transition: transform 0.4s ease;
-}
-
-.gallery-card:hover img {
-  transform: scale(1.03);
-}
-
 /* Contact (footer.php, every page) */
 .contact {
   border-top: 1px solid var(--color-line);
@@ -646,6 +456,538 @@ body.home {
 
 .site-footer__copy {
   margin: 0;
+}
+
+/* ==========================================================================
+   6. Front page sections (mobile first)
+   ========================================================================== */
+
+/* Hero: band cut-out, logo as the main title, tagline and actions */
+.hero {
+  position: relative;
+  padding: calc(var(--nav-h) + 1.5rem) var(--gutter) clamp(2.5rem, 6vw, 4.5rem);
+  overflow: hidden;
+  /* Stage spotlight from the top, warm red glow at the bottom */
+  background:
+    radial-gradient(ellipse 55% 60% at 50% 0%, rgba(242, 237, 228, 0.16), transparent 70%),
+    radial-gradient(ellipse 80% 50% at 50% 100%, rgba(189, 48, 47, 0.14), transparent 70%),
+    var(--color-bg);
+}
+
+.hero__stage {
+  width: min(100%, 980px);
+  margin-inline: auto;
+}
+
+.hero__band {
+  display: block;
+  width: 100%;
+  height: auto;
+  margin-inline: auto;
+  /* The cut-out has a hard bottom edge: fade it into the background */
+  -webkit-mask-image: linear-gradient(to bottom, #000 72%, transparent 100%);
+  mask-image: linear-gradient(to bottom, #000 72%, transparent 100%);
+}
+
+.hero__title {
+  width: min(100%, 760px);
+  margin: clamp(0.5rem, 2vw, 1.25rem) auto 0;
+  line-height: 0;
+}
+
+.hero__logo {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.hero__text {
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+  max-width: 980px;
+  margin: clamp(1.5rem, 3vw, 2.25rem) auto 0;
+}
+
+.hero__tagline {
+  max-width: 34ch;
+  margin: 0;
+  font-size: clamp(1.0625rem, 2vw, 1.25rem);
+}
+
+.hero .button {
+  flex: 1;
+  justify-content: center;
+}
+
+@media (min-width: 40rem) {
+  .hero__band {
+    width: 88%;
+  }
+
+  .hero__text {
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1.25rem 2rem;
+  }
+
+  .hero .button {
+    flex: none;
+  }
+}
+
+@media (min-width: 64rem) {
+  .hero {
+    display: grid;
+    align-content: end;
+    min-height: min(100vh, 900px);
+  }
+}
+
+/* Concerts: one row per date, not cards */
+.gigs {
+  margin: 0;
+  padding: 0;
+  border-top: 1px solid var(--color-line);
+  list-style: none;
+}
+
+.gig {
+  display: grid;
+  grid-template-columns: 5.5rem 1fr;
+  gap: 1rem 1.5rem;
+  align-items: center;
+  padding-block: 1.5rem;
+  border-bottom: 1px solid var(--color-line);
+}
+
+.gig__date {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  column-gap: 0.6rem;
+  align-items: center;
+}
+
+.gig__day {
+  grid-row: span 2;
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: 2.75rem;
+  line-height: 0.9;
+  font-variant-numeric: tabular-nums;
+}
+
+.gig__month {
+  font-weight: 600;
+  line-height: 1.1;
+}
+
+.gig__year {
+  color: var(--color-muted);
+  font-size: var(--text-sm);
+  line-height: 1.1;
+}
+
+.gig__city {
+  margin: 0;
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: 1.5rem;
+  line-height: 1.15;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+}
+
+.gig__venue {
+  margin: 0.15rem 0 0;
+  color: var(--color-muted);
+}
+
+.gig__action {
+  grid-column: 1 / -1;
+}
+
+.gig__action:empty {
+  display: none;
+}
+
+.gig__action .button {
+  justify-content: center;
+  width: 100%;
+}
+
+@media (min-width: 40rem) {
+  .gig {
+    grid-template-columns: 7.5rem 1fr auto;
+  }
+
+  .gig__day {
+    font-size: 3.25rem;
+  }
+
+  .gig__action {
+    grid-column: auto;
+  }
+
+  .gig__action .button {
+    width: auto;
+  }
+}
+
+.gigs-empty {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.5rem;
+  padding: clamp(1.5rem, 4vw, 2.5rem);
+  border: 1px solid var(--color-line);
+}
+
+.gigs-empty p {
+  margin: 0;
+}
+
+.gigs-empty .gigs-empty__title {
+  margin-bottom: 0.35rem;
+  font-size: 1.25rem;
+  font-weight: 600;
+}
+
+.gigs-empty__text {
+  color: var(--color-muted);
+}
+
+/* Music: album + playlist */
+.music {
+  display: grid;
+  gap: clamp(2rem, 5vw, 4.5rem);
+  align-items: start;
+}
+
+@media (min-width: 54rem) {
+  .music {
+    grid-template-columns: minmax(0, 5fr) minmax(0, 6fr);
+  }
+
+  .music--no-album {
+    grid-template-columns: minmax(0, 1fr);
+    max-width: 720px;
+  }
+}
+
+.album {
+  max-width: 460px;
+  margin: 0;
+}
+
+.album__cover {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 1;
+  object-fit: cover;
+  box-shadow: 0 30px 60px rgba(0, 0, 0, 0.45);
+}
+
+.album__caption {
+  margin-top: 1rem;
+  color: var(--color-muted);
+  font-size: 0.9375rem;
+}
+
+.tracks {
+  margin: 0 0 1.5rem;
+  padding: 0;
+  border-top: 1px solid var(--color-line);
+  list-style: none;
+}
+
+.track {
+  display: grid;
+  grid-template-columns: 2rem 1fr auto;
+  gap: 1rem;
+  align-items: center;
+  width: 100%;
+  padding: 1rem 0.25rem;
+  border: 0;
+  border-bottom: 1px solid var(--color-line);
+  background: none;
+  color: var(--color-text);
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+
+.track:hover {
+  background-color: rgba(242, 237, 228, 0.04);
+}
+
+.track__no {
+  color: var(--color-muted);
+  font-variant-numeric: tabular-nums;
+}
+
+.track__title {
+  font-weight: 500;
+}
+
+.track__icon {
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  border: 1px solid var(--color-line);
+  border-radius: 50%;
+}
+
+.track__pause,
+.track[aria-pressed="true"] .track__play {
+  display: none;
+}
+
+.track[aria-pressed="true"] .track__pause {
+  display: block;
+}
+
+.track.is-current .track__no,
+.track.is-current .track__title {
+  color: var(--color-text);
+}
+
+.track.is-current .track__icon {
+  background-color: var(--color-accent);
+  border-color: var(--color-accent);
+}
+
+.player {
+  margin-bottom: 1.75rem;
+  padding: 1rem 1.25rem;
+  border: 1px solid var(--color-line);
+  background-color: var(--color-bg);
+}
+
+.player__now {
+  display: flex;
+  flex-direction: column;
+  margin: 0 0 0.75rem;
+}
+
+.player__label {
+  color: var(--color-muted);
+  font-size: 0.8125rem;
+}
+
+.player__title {
+  min-height: 1.6em;
+  font-weight: 600;
+}
+
+.player__audio {
+  display: block;
+  width: 100%;
+}
+
+.platforms {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem 1.75rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+/* Band */
+.band__intro {
+  display: grid;
+  gap: 1.5rem 4rem;
+  align-items: end;
+  margin-bottom: 3rem;
+}
+
+.band__intro .section-title {
+  margin-bottom: 0;
+}
+
+.band__lead {
+  max-width: 50ch;
+  margin: 0;
+  font-size: var(--text-lg);
+}
+
+.band__members {
+  display: grid;
+  gap: 1.25rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.band-member {
+  display: grid;
+  grid-template-columns: 120px 1fr;
+  gap: 1rem;
+  align-items: center;
+}
+
+.band-member__photo {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 1;
+  object-fit: cover;
+}
+
+.band-member__name {
+  font-size: 1.5rem;
+}
+
+.band-member__role {
+  margin: 0.1rem 0 0;
+  color: var(--color-muted);
+}
+
+.band__more {
+  margin: 2.5rem 0 0;
+}
+
+@media (min-width: 54rem) {
+  .band__intro {
+    grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+  }
+
+  .band__members {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 2rem;
+  }
+
+  .band-member {
+    grid-template-columns: 1fr;
+    align-items: start;
+  }
+
+  .band-member__photo {
+    aspect-ratio: 4 / 5;
+  }
+
+  .band-member__name {
+    margin-top: 0.25rem;
+  }
+}
+
+/* Gallery: fixed row height, the first photo is larger */
+.gallery {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  grid-auto-rows: 42vw;
+  gap: 0.5rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.gallery__item:first-child {
+  grid-column: span 2;
+}
+
+.gallery__link {
+  display: block;
+  height: 100%;
+  overflow: hidden;
+  cursor: zoom-in;
+}
+
+.gallery__img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.4s ease;
+}
+
+.gallery__link:hover .gallery__img {
+  transform: scale(1.03);
+}
+
+@media (min-width: 54rem) {
+  .gallery {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    grid-auto-rows: clamp(160px, 18vw, 230px);
+  }
+
+  .gallery__item:first-child {
+    grid-row: span 2;
+  }
+}
+
+/* Lightbox (<dialog>) */
+.lightbox {
+  width: 100vw;
+  height: 100vh;
+  max-width: 100vw;
+  max-height: 100vh;
+  margin: 0;
+  padding: 0;
+  overflow: hidden;
+  border: 0;
+  background: transparent;
+  color: var(--color-text);
+}
+
+.lightbox::backdrop {
+  background-color: rgba(10, 9, 9, 0.94);
+}
+
+.lightbox__inner {
+  display: grid;
+  grid-template-columns: 56px minmax(0, 1fr) 56px;
+  align-items: center;
+  height: 100%;
+}
+
+.lightbox__img {
+  max-width: 100%;
+  max-height: 86vh;
+  margin-inline: auto;
+  object-fit: contain;
+}
+
+.lightbox__nav,
+.lightbox__close {
+  display: grid;
+  place-items: center;
+  width: 48px;
+  height: 48px;
+  margin-inline: auto;
+  padding: 0;
+  border: 1px solid rgba(242, 237, 228, 0.4);
+  border-radius: 50%;
+  background-color: rgba(15, 14, 14, 0.6);
+  color: var(--color-text);
+  cursor: pointer;
+}
+
+.lightbox__nav:hover,
+.lightbox__close:hover {
+  border-color: var(--color-text);
+}
+
+.lightbox__close {
+  position: absolute;
+  top: 1rem;
+  right: 1rem;
+}
+
+.lightbox__count {
+  position: absolute;
+  right: 0;
+  bottom: 1.25rem;
+  left: 0;
+  margin: 0;
+  color: var(--color-muted);
+  font-size: var(--text-sm);
+  text-align: center;
 }
 
 /* ==========================================================================
@@ -933,54 +1275,6 @@ body.home {
 
 .icon {
   display: block;
-}
-
-/* ==========================================================================
-   Responsive (mobile-first would be the target: done component by component in step D)
-   ========================================================================== */
-
-@media (max-width: 64rem) {
-  body.home {
-    background-size: cover;
-    background-position: center;
-  }
-
-  .logo {
-    margin-top: 2rem;
-  }
-
-  .logo .custom-logo {
-    width: min(450px, 80vw);
-    height: auto;
-  }
-
-  .band-img {
-    width: clamp(280px, 50vw, 600px);
-  }
-
-  .gallery-grid {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-}
-
-@media (max-width: 40rem) {
-  body.home {
-    background-position: center bottom;
-  }
-
-  .logo .custom-logo {
-    width: min(350px, 85vw);
-  }
-
-  .band-img {
-    width: 60vw;
-  }
-
-  .tour-table th,
-  .tour-table td {
-    padding: 0.75rem 0.5rem;
-    font-size: var(--text-sm);
-  }
 }
 
 /* ==========================================================================
