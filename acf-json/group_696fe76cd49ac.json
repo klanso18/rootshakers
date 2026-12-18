@@ -1,6 +1,6 @@
 {
     "key": "group_696fe76cd49ac",
-    "title": "Contact",
+    "title": "Contact et réseaux sociaux",
     "fields": [
         {
             "key": "field_696fe76c8bd55",
@@ -21,6 +21,96 @@
             "placeholder": "",
             "prepend": "",
             "append": ""
+        },
+        {
+            "aria-label": "",
+            "type": "url",
+            "instructions": "Adresse complète (https://…). Laisser vide pour masquer l'icône.",
+            "required": 0,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "",
+                "class": "",
+                "id": ""
+            },
+            "default_value": "https://www.instagram.com/rootshakers/",
+            "allow_in_bindings": 0,
+            "placeholder": "https://www.instagram.com/rootshakers/",
+            "key": "field_rs_social_instagram",
+            "label": "Lien Instagram",
+            "name": "social_instagram"
+        },
+        {
+            "aria-label": "",
+            "type": "url",
+            "instructions": "Adresse complète (https://…). Laisser vide pour masquer l'icône.",
+            "required": 0,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "",
+                "class": "",
+                "id": ""
+            },
+            "default_value": "https://www.facebook.com/p/Rootshakers-61550845088458/",
+            "allow_in_bindings": 0,
+            "placeholder": "https://www.facebook.com/p/Rootshakers-61550845088458/",
+            "key": "field_rs_social_facebook",
+            "label": "Lien Facebook",
+            "name": "social_facebook"
+        },
+        {
+            "aria-label": "",
+            "type": "url",
+            "instructions": "Adresse complète (https://…). Laisser vide pour masquer l'icône.",
+            "required": 0,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "",
+                "class": "",
+                "id": ""
+            },
+            "default_value": "https://www.youtube.com/@mattboud9744",
+            "allow_in_bindings": 0,
+            "placeholder": "https://www.youtube.com/@mattboud9744",
+            "key": "field_rs_social_youtube",
+            "label": "Lien YouTube",
+            "name": "social_youtube"
+        },
+        {
+            "aria-label": "",
+            "type": "url",
+            "instructions": "Adresse complète (https://…). Laisser vide pour masquer l'icône.",
+            "required": 0,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "",
+                "class": "",
+                "id": ""
+            },
+            "default_value": "https://on.soundcloud.com/UTv1yTVALoHIjOWAud",
+            "allow_in_bindings": 0,
+            "placeholder": "https://on.soundcloud.com/UTv1yTVALoHIjOWAud",
+            "key": "field_rs_social_soundcloud",
+            "label": "Lien SoundCloud",
+            "name": "social_soundcloud"
+        },
+        {
+            "aria-label": "",
+            "type": "url",
+            "instructions": "Adresse complète (https://…). Laisser vide pour masquer l'icône.",
+            "required": 0,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "",
+                "class": "",
+                "id": ""
+            },
+            "default_value": "https://open.spotify.com/album/5efPyXT75wCJrvSnMviAQM",
+            "allow_in_bindings": 0,
+            "placeholder": "https://open.spotify.com/album/5efPyXT75wCJrvSnMviAQM",
+            "key": "field_rs_social_spotify",
+            "label": "Lien Spotify",
+            "name": "social_spotify"
         }
     ],
     "location": [
@@ -42,5 +132,5 @@
     "description": "",
     "show_in_rest": 0,
     "display_title": "",
-    "modified": 1796763819
+    "modified": 1797171226
 }
