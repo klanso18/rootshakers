@@ -1,16 +1,22 @@
 <?php
 $rootshakers_email = rootshakers_get_contact_email();
 $rootshakers_socials = rootshakers_get_social_links();
+$rootshakers_press_page = rootshakers_get_press_page();
 ?>
 
 <section class="contact" id="contact" aria-labelledby="contact-title">
   <div class="container contact__inner">
-    <h2 class="section-title" id="contact-title">Programmer le groupe</h2>
-    <p class="contact__intro">Concerts, festivals, presse : écrivez directement au groupe.</p>
-    <?php if ($rootshakers_email) : ?>
-      <a class="contact__email" href="<?php echo esc_url('mailto:' . antispambot($rootshakers_email) . '?subject=' . rawurlencode('Booking Rootshakers')); ?>">
-        <?php echo esc_html(antispambot($rootshakers_email)); ?>
-      </a>
+    <div>
+      <h2 class="section-title" id="contact-title">Programmer le groupe</h2>
+      <p class="contact__intro">Concerts, festivals, presse : écrivez directement au groupe.</p>
+      <?php if ($rootshakers_email) : ?>
+        <a class="contact__email" href="<?php echo esc_url('mailto:' . antispambot($rootshakers_email) . '?subject=' . rawurlencode('Booking Rootshakers')); ?>">
+          <?php echo esc_html(antispambot($rootshakers_email)); ?>
+        </a>
+      <?php endif; ?>
+    </div>
+    <?php if ($rootshakers_press_page && get_queried_object_id() !== $rootshakers_press_page->ID) : ?>
+      <a class="button" href="<?php echo esc_url(get_permalink($rootshakers_press_page)); ?>">Dossier de presse</a>
     <?php endif; ?>
   </div>
 </section>
