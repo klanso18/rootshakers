@@ -1,0 +1,771 @@
+{
+    "key": "group_rs_press",
+    "title": "Dossier de presse",
+    "fields": [
+        {
+            "key": "field_rs_press_tab_header",
+            "label": "En-tête",
+            "name": "",
+            "aria-label": "",
+            "type": "tab",
+            "instructions": "",
+            "required": 0,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "",
+                "class": "",
+                "id": ""
+            },
+            "placement": "top",
+            "endpoint": 0,
+            "selected": 0
+        },
+        {
+            "key": "field_rs_press_intro",
+            "label": "Présentation courte",
+            "name": "press_intro",
+            "aria-label": "",
+            "type": "textarea",
+            "instructions": "Deux ou trois phrases : c'est ce que les journalistes reprennent en premier.",
+            "required": 0,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "",
+                "class": "",
+                "id": ""
+            },
+            "default_value": "Rootshakers est un trio né en Gironde. Blues, folk, country et rock sous toutes ses formes, un album éponyme en 2026 et une sélection au Printemps de Bourges.",
+            "maxlength": "",
+            "rows": 3,
+            "placeholder": "",
+            "new_lines": ""
+        },
+        {
+            "key": "field_rs_press_pdf",
+            "label": "Dossier de presse (PDF)",
+            "name": "press_pdf",
+            "aria-label": "",
+            "type": "file",
+            "instructions": "Le bouton « Télécharger le dossier » n'apparaît que si un PDF est choisi.",
+            "required": 0,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "",
+                "class": "",
+                "id": ""
+            },
+            "return_format": "array",
+            "library": "all",
+            "min_size": "",
+            "max_size": 20,
+            "mime_types": "pdf"
+        },
+        {
+            "key": "field_rs_press_tab_band",
+            "label": "Le groupe",
+            "name": "",
+            "aria-label": "",
+            "type": "tab",
+            "instructions": "",
+            "required": 0,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "",
+                "class": "",
+                "id": ""
+            },
+            "placement": "top",
+            "endpoint": 0,
+            "selected": 0
+        },
+        {
+            "key": "field_rs_press_band_text",
+            "label": "Biographie",
+            "name": "press_band_text",
+            "aria-label": "",
+            "type": "wysiwyg",
+            "instructions": "",
+            "required": 0,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "",
+                "class": "",
+                "id": ""
+            },
+            "tabs": "visual",
+            "toolbar": "basic",
+            "media_upload": 0,
+            "delay": 0,
+            "default_value": "<p>Formé en 2021 autour de reprises et de compositions, Rootshakers réunit depuis novembre 2024 trois musiciens aux parcours singuliers.</p>\n<p>À la guitare et au chant, le blues et le rock de Mat. À la basse, la polyvalence de Jack, du métal au jazz. À la batterie, l'énergie rock de Vince. Ensemble, ils revisitent les racines du rock et les croisent avec des influences plus modernes.</p>\n<p>Sans prétention mais avec conviction, Rootshakers défend un rock parfois doux, parfois incisif, toujours intemporel. Entre blues, folk, country et rock sous toutes ses formes, le trio propose un répertoire sincère, énergique et contrasté.</p>"
+        },
+        {
+            "key": "field_rs_press_band_photo",
+            "label": "Photo du groupe",
+            "name": "press_band_photo",
+            "aria-label": "",
+            "type": "image",
+            "instructions": "Photo au format JPG, 1600 px de large minimum si possible.",
+            "required": 0,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "",
+                "class": "",
+                "id": ""
+            },
+            "return_format": "id",
+            "library": "all",
+            "min_width": "",
+            "min_height": "",
+            "min_size": "",
+            "max_width": "",
+            "max_height": "",
+            "max_size": 10,
+            "mime_types": "jpg, jpeg, png, webp",
+            "preview_size": "medium"
+        },
+        {
+            "key": "field_rs_press_tab_album",
+            "label": "L'album",
+            "name": "",
+            "aria-label": "",
+            "type": "tab",
+            "instructions": "",
+            "required": 0,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "",
+                "class": "",
+                "id": ""
+            },
+            "placement": "top",
+            "endpoint": 0,
+            "selected": 0
+        },
+        {
+            "key": "field_rs_press_album_cover",
+            "label": "Pochette",
+            "name": "press_album_cover",
+            "aria-label": "",
+            "type": "image",
+            "instructions": "Image carrée, 1200 px minimum si possible.",
+            "required": 0,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "",
+                "class": "",
+                "id": ""
+            },
+            "return_format": "id",
+            "library": "all",
+            "min_width": "",
+            "min_height": "",
+            "min_size": "",
+            "max_width": "",
+            "max_height": "",
+            "max_size": 10,
+            "mime_types": "jpg, jpeg, png, webp",
+            "preview_size": "medium"
+        },
+        {
+            "key": "field_rs_press_album_text",
+            "label": "Présentation de l'album",
+            "name": "press_album_text",
+            "aria-label": "",
+            "type": "textarea",
+            "instructions": "",
+            "required": 0,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "",
+                "class": "",
+                "id": ""
+            },
+            "default_value": "Huit titres où se croisent messages humanistes, situations cocasses, hommages, souvenirs et émotions. Une musique qui raconte la vie, entre sensibilité et énergie.",
+            "maxlength": "",
+            "rows": 3,
+            "placeholder": "",
+            "new_lines": ""
+        },
+        {
+            "key": "field_rs_press_album_year",
+            "label": "Sortie",
+            "name": "press_album_year",
+            "aria-label": "",
+            "type": "text",
+            "instructions": "",
+            "required": 0,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "25",
+                "class": "",
+                "id": ""
+            },
+            "default_value": "2026",
+            "maxlength": "",
+            "placeholder": "",
+            "prepend": "",
+            "append": ""
+        },
+        {
+            "key": "field_rs_press_album_tracks",
+            "label": "Nombre de titres",
+            "name": "press_album_tracks",
+            "aria-label": "",
+            "type": "text",
+            "instructions": "",
+            "required": 0,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "25",
+                "class": "",
+                "id": ""
+            },
+            "default_value": "8",
+            "maxlength": "",
+            "placeholder": "",
+            "prepend": "",
+            "append": ""
+        },
+        {
+            "key": "field_rs_press_album_recording",
+            "label": "Enregistrement",
+            "name": "press_album_recording",
+            "aria-label": "",
+            "type": "text",
+            "instructions": "",
+            "required": 0,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "25",
+                "class": "",
+                "id": ""
+            },
+            "default_value": "Live studio, en deux jours",
+            "maxlength": "",
+            "placeholder": "",
+            "prepend": "",
+            "append": ""
+        },
+        {
+            "key": "field_rs_press_album_mixing",
+            "label": "Mixage et mastering",
+            "name": "press_album_mixing",
+            "aria-label": "",
+            "type": "text",
+            "instructions": "",
+            "required": 0,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "25",
+                "class": "",
+                "id": ""
+            },
+            "default_value": "Mat",
+            "maxlength": "",
+            "placeholder": "",
+            "prepend": "",
+            "append": ""
+        },
+        {
+            "key": "field_rs_press_album_note",
+            "label": "Note (facultatif)",
+            "name": "press_album_note",
+            "aria-label": "",
+            "type": "text",
+            "instructions": "",
+            "required": 0,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "",
+                "class": "",
+                "id": ""
+            },
+            "default_value": "Cinq autres compositions sont déjà en réserve ; la création se poursuit.",
+            "maxlength": "",
+            "placeholder": "",
+            "prepend": "",
+            "append": ""
+        },
+        {
+            "key": "field_rs_press_tab_member_1",
+            "label": "Musicien 1",
+            "name": "",
+            "aria-label": "",
+            "type": "tab",
+            "instructions": "",
+            "required": 0,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "",
+                "class": "",
+                "id": ""
+            },
+            "placement": "top",
+            "endpoint": 0,
+            "selected": 0
+        },
+        {
+            "key": "field_rs_press_member_1_name",
+            "label": "Nom",
+            "name": "press_member_1_name",
+            "aria-label": "",
+            "type": "text",
+            "instructions": "",
+            "required": 0,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "50",
+                "class": "",
+                "id": ""
+            },
+            "default_value": "Mat",
+            "maxlength": "",
+            "placeholder": "",
+            "prepend": "",
+            "append": ""
+        },
+        {
+            "key": "field_rs_press_member_1_role",
+            "label": "Instrument",
+            "name": "press_member_1_role",
+            "aria-label": "",
+            "type": "text",
+            "instructions": "",
+            "required": 0,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "50",
+                "class": "",
+                "id": ""
+            },
+            "default_value": "Guitare et chant",
+            "maxlength": "",
+            "placeholder": "",
+            "prepend": "",
+            "append": ""
+        },
+        {
+            "key": "field_rs_press_member_1_bio",
+            "label": "Biographie",
+            "name": "press_member_1_bio",
+            "aria-label": "",
+            "type": "textarea",
+            "instructions": "",
+            "required": 0,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "",
+                "class": "",
+                "id": ""
+            },
+            "default_value": "Originaire de la Côte d'Opale, nourri de blues traditionnel et des radios pirates anglaises dès l'adolescence, il trouve sa voie dans le Chicago blues au contact de musiciens français et américains. Après plusieurs opérations affectant sa dextérité, il revient à la musique et crée Rootshakers.",
+            "maxlength": "",
+            "rows": 4,
+            "placeholder": "",
+            "new_lines": ""
+        },
+        {
+            "key": "field_rs_press_member_1_photo",
+            "label": "Photo",
+            "name": "press_member_1_photo",
+            "aria-label": "",
+            "type": "image",
+            "instructions": "Photo au format JPG, 1600 px de large minimum si possible.",
+            "required": 0,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "",
+                "class": "",
+                "id": ""
+            },
+            "return_format": "id",
+            "library": "all",
+            "min_width": "",
+            "min_height": "",
+            "min_size": "",
+            "max_width": "",
+            "max_height": "",
+            "max_size": 10,
+            "mime_types": "jpg, jpeg, png, webp",
+            "preview_size": "medium"
+        },
+        {
+            "key": "field_rs_press_tab_member_2",
+            "label": "Musicien 2",
+            "name": "",
+            "aria-label": "",
+            "type": "tab",
+            "instructions": "",
+            "required": 0,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "",
+                "class": "",
+                "id": ""
+            },
+            "placement": "top",
+            "endpoint": 0,
+            "selected": 0
+        },
+        {
+            "key": "field_rs_press_member_2_name",
+            "label": "Nom",
+            "name": "press_member_2_name",
+            "aria-label": "",
+            "type": "text",
+            "instructions": "",
+            "required": 0,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "50",
+                "class": "",
+                "id": ""
+            },
+            "default_value": "Vince",
+            "maxlength": "",
+            "placeholder": "",
+            "prepend": "",
+            "append": ""
+        },
+        {
+            "key": "field_rs_press_member_2_role",
+            "label": "Instrument",
+            "name": "press_member_2_role",
+            "aria-label": "",
+            "type": "text",
+            "instructions": "",
+            "required": 0,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "50",
+                "class": "",
+                "id": ""
+            },
+            "default_value": "Batterie",
+            "maxlength": "",
+            "placeholder": "",
+            "prepend": "",
+            "append": ""
+        },
+        {
+            "key": "field_rs_press_member_2_bio",
+            "label": "Biographie",
+            "name": "press_member_2_bio",
+            "aria-label": "",
+            "type": "textarea",
+            "instructions": "",
+            "required": 0,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "",
+                "class": "",
+                "id": ""
+            },
+            "default_value": "Influencé par le rock, il se forme à la batterie à la fin des années 80. Il multiplie les concerts sur la Côte d'Azur dans des groupes de reprises et de compositions, avant de revenir dans le Sud-Ouest et de rencontrer Mat.",
+            "maxlength": "",
+            "rows": 4,
+            "placeholder": "",
+            "new_lines": ""
+        },
+        {
+            "key": "field_rs_press_member_2_photo",
+            "label": "Photo",
+            "name": "press_member_2_photo",
+            "aria-label": "",
+            "type": "image",
+            "instructions": "Photo au format JPG, 1600 px de large minimum si possible.",
+            "required": 0,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "",
+                "class": "",
+                "id": ""
+            },
+            "return_format": "id",
+            "library": "all",
+            "min_width": "",
+            "min_height": "",
+            "min_size": "",
+            "max_width": "",
+            "max_height": "",
+            "max_size": 10,
+            "mime_types": "jpg, jpeg, png, webp",
+            "preview_size": "medium"
+        },
+        {
+            "key": "field_rs_press_tab_member_3",
+            "label": "Musicien 3",
+            "name": "",
+            "aria-label": "",
+            "type": "tab",
+            "instructions": "",
+            "required": 0,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "",
+                "class": "",
+                "id": ""
+            },
+            "placement": "top",
+            "endpoint": 0,
+            "selected": 0
+        },
+        {
+            "key": "field_rs_press_member_3_name",
+            "label": "Nom",
+            "name": "press_member_3_name",
+            "aria-label": "",
+            "type": "text",
+            "instructions": "",
+            "required": 0,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "50",
+                "class": "",
+                "id": ""
+            },
+            "default_value": "Fab « Jack »",
+            "maxlength": "",
+            "placeholder": "",
+            "prepend": "",
+            "append": ""
+        },
+        {
+            "key": "field_rs_press_member_3_role",
+            "label": "Instrument",
+            "name": "press_member_3_role",
+            "aria-label": "",
+            "type": "text",
+            "instructions": "",
+            "required": 0,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "50",
+                "class": "",
+                "id": ""
+            },
+            "default_value": "Basse",
+            "maxlength": "",
+            "placeholder": "",
+            "prepend": "",
+            "append": ""
+        },
+        {
+            "key": "field_rs_press_member_3_bio",
+            "label": "Biographie",
+            "name": "press_member_3_bio",
+            "aria-label": "",
+            "type": "textarea",
+            "instructions": "",
+            "required": 0,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "",
+                "class": "",
+                "id": ""
+            },
+            "default_value": "Occitan et passionné de rock, il joue en harmonie militaire puis pendant près de vingt ans dans un big band de jazz. Après de nombreuses expériences musicales, il rejoint Rootshakers à la suite d'une annonce.",
+            "maxlength": "",
+            "rows": 4,
+            "placeholder": "",
+            "new_lines": ""
+        },
+        {
+            "key": "field_rs_press_member_3_photo",
+            "label": "Photo",
+            "name": "press_member_3_photo",
+            "aria-label": "",
+            "type": "image",
+            "instructions": "Photo au format JPG, 1600 px de large minimum si possible.",
+            "required": 0,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "",
+                "class": "",
+                "id": ""
+            },
+            "return_format": "id",
+            "library": "all",
+            "min_width": "",
+            "min_height": "",
+            "min_size": "",
+            "max_width": "",
+            "max_height": "",
+            "max_size": 10,
+            "mime_types": "jpg, jpeg, png, webp",
+            "preview_size": "medium"
+        },
+        {
+            "key": "field_rs_press_tab_live",
+            "label": "Sur scène",
+            "name": "",
+            "aria-label": "",
+            "type": "tab",
+            "instructions": "",
+            "required": 0,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "",
+                "class": "",
+                "id": ""
+            },
+            "placement": "top",
+            "endpoint": 0,
+            "selected": 0
+        },
+        {
+            "key": "field_rs_press_live_title",
+            "label": "Titre",
+            "name": "press_live_title",
+            "aria-label": "",
+            "type": "text",
+            "instructions": "",
+            "required": 0,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "",
+                "class": "",
+                "id": ""
+            },
+            "default_value": "Printemps de Bourges 2026",
+            "maxlength": "",
+            "placeholder": "",
+            "prepend": "",
+            "append": ""
+        },
+        {
+            "key": "field_rs_press_live_text",
+            "label": "Texte",
+            "name": "press_live_text",
+            "aria-label": "",
+            "type": "textarea",
+            "instructions": "",
+            "required": 0,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "",
+                "class": "",
+                "id": ""
+            },
+            "default_value": "Sélectionné pour se produire sur la scène CCAS Berry Nivernais, au cœur du festival, Rootshakers y présente son univers sur scène.\n\nLe trio souhaite aujourd'hui développer ses rencontres avec le public et les professionnels, et porter ses compositions sur les scènes, dans les salles et les festivals.",
+            "maxlength": "",
+            "rows": 5,
+            "placeholder": "",
+            "new_lines": "wpautop"
+        },
+        {
+            "key": "field_rs_press_live_photo",
+            "label": "Photo live",
+            "name": "press_live_photo",
+            "aria-label": "",
+            "type": "image",
+            "instructions": "Photo au format JPG, 1600 px de large minimum si possible.",
+            "required": 0,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "",
+                "class": "",
+                "id": ""
+            },
+            "return_format": "id",
+            "library": "all",
+            "min_width": "",
+            "min_height": "",
+            "min_size": "",
+            "max_width": "",
+            "max_height": "",
+            "max_size": 10,
+            "mime_types": "jpg, jpeg, png, webp",
+            "preview_size": "medium"
+        },
+        {
+            "key": "field_rs_press_tab_media",
+            "label": "Médias",
+            "name": "",
+            "aria-label": "",
+            "type": "tab",
+            "instructions": "",
+            "required": 0,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "",
+                "class": "",
+                "id": ""
+            },
+            "placement": "top",
+            "endpoint": 0,
+            "selected": 0
+        },
+        {
+            "key": "field_rs_press_media_note",
+            "label": "Texte de la section « Médias à télécharger »",
+            "name": "press_media_note",
+            "aria-label": "",
+            "type": "textarea",
+            "instructions": "Précisez ici les conditions d'utilisation des photos (crédit à mentionner, droits).",
+            "required": 0,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "",
+                "class": "",
+                "id": ""
+            },
+            "default_value": "Photos et logo pour la presse et la communication des concerts.",
+            "maxlength": "",
+            "rows": 2,
+            "placeholder": "",
+            "new_lines": ""
+        },
+        {
+            "key": "field_rs_press_logo",
+            "label": "Logo à télécharger",
+            "name": "press_logo",
+            "aria-label": "",
+            "type": "image",
+            "instructions": "PNG sur fond transparent. Si vide, le logo du site est proposé.",
+            "required": 0,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "",
+                "class": "",
+                "id": ""
+            },
+            "return_format": "id",
+            "library": "all",
+            "min_width": "",
+            "min_height": "",
+            "min_size": "",
+            "max_width": "",
+            "max_height": "",
+            "max_size": 10,
+            "mime_types": "jpg, jpeg, png, webp",
+            "preview_size": "medium"
+        }
+    ],
+    "location": [
+        [
+            {
+                "param": "page_template",
+                "operator": "==",
+                "value": "template-presse.php"
+            }
+        ]
+    ],
+    "menu_order": 0,
+    "position": "acf_after_title",
+    "style": "default",
+    "label_placement": "top",
+    "instruction_placement": "label",
+    "hide_on_screen": [
+        "the_content",
+        "excerpt",
+        "discussion",
+        "comments",
+        "featured_image"
+    ],
+    "active": true,
+    "description": "Champs de la page « Dossier de presse » (modèle de page du même nom).",
+    "show_in_rest": 0,
+    "display_title": "",
+    "modified": 1797171767
+}

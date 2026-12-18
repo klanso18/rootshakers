@@ -133,6 +133,25 @@ function rootshakers_get_tracks(int $page_id, int $max = 6): array
 }
 
 /**
+ * get_field() that falls back to the field's default value.
+ *
+ * ACF returns null for a field that has never been saved: its "default value"
+ * only pre-fills the admin form. Here the default (from acf-json/) is used
+ * until the admin saves the page. An emptied field returns '' and stays empty.
+ */
+function rootshakers_get_field(string $name, int $post_id): mixed
+{
+  $value = get_field($name, $post_id);
+
+  if ($value === null && function_exists('acf_get_field')) {
+    $field = acf_get_field($name);
+    $value = $field['default_value'] ?? null;
+  }
+
+  return $value;
+}
+
+/**
  * ID of the static front page (holds the Contact and Music ACF fields).
  */
 function rootshakers_front_page_id(): int
@@ -157,22 +176,19 @@ function rootshakers_get_contact_email(): string
  */
 function rootshakers_get_social_links(): array
 {
-  // Label and default URL (same defaults as the ACF fields). The default is used
-  // when the field has never been saved or the field group is not synced yet
-  // (get_field() returns null). An emptied field returns '' and hides the icon.
+  // Default URLs live in the ACF field definitions (acf-json/).
   $networks = [
-    'instagram' => ['Instagram', 'https://www.instagram.com/rootshakers/'],
-    'facebook' => ['Facebook', 'https://www.facebook.com/p/Rootshakers-61550845088458/'],
-    'youtube' => ['YouTube', 'https://www.youtube.com/@mattboud9744'],
-    'soundcloud' => ['SoundCloud', 'https://on.soundcloud.com/UTv1yTVALoHIjOWAud'],
-    'spotify' => ['Spotify', 'https://open.spotify.com/album/5efPyXT75wCJrvSnMviAQM'],
+    'instagram' => 'Instagram',
+    'facebook' => 'Facebook',
+    'youtube' => 'YouTube',
+    'soundcloud' => 'SoundCloud',
+    'spotify' => 'Spotify',
   ];
 
   $links = [];
 
-  foreach ($networks as $slug => [$label, $default]) {
-    $value = get_field("social_{$slug}", rootshakers_front_page_id());
-    $url = $value === null ? $default : (string) $value;
+  foreach ($networks as $slug => $label) {
+    $url = (string) rootshakers_get_field("social_{$slug}", rootshakers_front_page_id());
 
     if ($url !== '') {
       $links[] = ['slug' => $slug, 'label' => $label, 'url' => $url];
@@ -217,8 +233,8 @@ function rootshakers_primary_menu_fallback(): void
     ['url' => home_url('/#galerie'), 'label' => 'Galerie'],
   ];
 
-  $press = get_page_by_path('presse');
-  if ($press instanceof WP_Post && $press->post_status === 'publish') {
+  $press = rootshakers_get_press_page();
+  if ($press) {
     $items[] = ['url' => get_permalink($press), 'label' => 'Presse'];
   }
 
@@ -256,4 +272,110 @@ function rootshakers_footer_menu_fallback(): void
     printf('<li><a href="%s">%s</a></li>', esc_url($item['url']), esc_html($item['label']));
   }
   echo '</ul>';
+}
+
+/**
+ * Published page using the "Dossier de presse" template, if any.
+ * Looked up by template rather than by slug, so renaming the page is safe.
+ */
+function rootshakers_get_press_page(): ?WP_Post
+{
+  $pages = get_pages([
+    'meta_key' => '_wp_page_template',
+    'meta_value' => 'template-presse.php',
+    'post_status' => 'publish',
+    'number' => 1,
+  ]);
+
+  return $pages[0] ?? null;
+}
+
+/**
+ * Downloadable file description for the press "media" section.
+ *
+ * @return array{id: int, url: string, label: string, meta: string}|null
+ */
+function rootshakers_press_download(int $attachment_id, string $label): ?array
+{
+  if (! $attachment_id || ! wp_attachment_is_image($attachment_id)) {
+    return null;
+  }
+
+  // Original upload (WordPress scales images above 2560 px and keeps the original).
+  $url = wp_get_original_image_url($attachment_id) ?: (string) wp_get_attachment_url($attachment_id);
+  $meta = wp_get_attachment_metadata($attachment_id);
+  $format = strtoupper((string) pathinfo($url, PATHINFO_EXTENSION));
+  $size = ! empty($meta['width']) ? sprintf('%s, %d × %d px', $format, $meta['width'], $meta['height']) : $format;
+
+  return ['id' => $attachment_id, 'url' => $url, 'label' => $label, 'meta' => $size];
+}
+
+/**
+ * All the content of the press page, with empty values when a field is not filled.
+ *
+ * @return array<string, mixed>
+ */
+function rootshakers_get_press_data(int $page_id): array
+{
+  $field = static fn(string $name): mixed => rootshakers_get_field("press_{$name}", $page_id);
+  $text = static fn(string $name): string => trim((string) $field($name));
+  $image = static fn(string $name): int => (int) $field($name);
+
+  $members = [];
+  for ($i = 1; $i <= 3; $i++) {
+    $name = $text("member_{$i}_name");
+    if ($name !== '') {
+      $members[] = [
+        'name' => $name,
+        'role' => $text("member_{$i}_role"),
+        'bio' => $text("member_{$i}_bio"),
+        'photo' => $image("member_{$i}_photo"),
+      ];
+    }
+  }
+
+  $facts = array_filter([
+    'Sortie' => $text('album_year'),
+    'Titres' => $text('album_tracks'),
+    'Enregistrement' => $text('album_recording'),
+    'Mixage et mastering' => $text('album_mixing'),
+  ], static fn(string $value): bool => $value !== '');
+
+  $pdf = $field('pdf');
+  $pdf = is_array($pdf) && ! empty($pdf['url']) ? [
+    'url' => (string) $pdf['url'],
+    'size' => ! empty($pdf['filesize']) ? size_format((int) $pdf['filesize'], 1) : '',
+  ] : null;
+
+  $logo = $image('logo') ?: (int) get_theme_mod('custom_logo');
+
+  $downloads = array_values(array_filter([
+    rootshakers_press_download($image('band_photo'), 'Photo du groupe'),
+    rootshakers_press_download($image('live_photo'), 'Photo live'),
+    rootshakers_press_download($image('album_cover'), "Pochette de l'album"),
+    ...array_map(
+      static fn(array $member): ?array => rootshakers_press_download($member['photo'], $member['name']),
+      $members
+    ),
+    rootshakers_press_download($logo, 'Logo'),
+  ]));
+
+  return [
+    'intro' => $text('intro'),
+    'pdf' => $pdf,
+    'band_text' => (string) $field('band_text'),
+    'band_photo' => $image('band_photo'),
+    'album_cover' => $image('album_cover'),
+    'album_text' => $text('album_text'),
+    'album_facts' => $facts,
+    'album_note' => $text('album_note'),
+    'members' => $members,
+    'live_title' => $text('live_title'),
+    // wpautop(): the default value is plain text; a saved value is already formatted (no double <p>).
+    'live_text' => wpautop((string) $field('live_text')),
+    'live_photo' => $image('live_photo'),
+    'media_note' => $text('media_note'),
+    'downloads' => $downloads,
+    'logo_id' => $logo,
+  ];
 }
