@@ -55,48 +55,120 @@ function initNavigation() {
 }
 
 /**
- * Audio playlist (rewritten with buttons in step D).
+ * Playlist: one button per track (play / pause), current track highlighted,
+ * next track played automatically.
  */
 function initPlaylist() {
-  const player = document.getElementById("audio-player");
-  const tracks = document.querySelectorAll(".playlist li");
-  if (!player || !tracks.length) return;
+  const audio = document.querySelector(".player__audio");
+  const buttons = [...document.querySelectorAll(".track")];
+  if (!audio || !buttons.length) return;
 
-  tracks.forEach((track) => {
-    track.addEventListener("click", () => {
-      player.src = track.dataset.src;
-      player.play();
+  const label = document.querySelector(".player__label");
+  const title = document.querySelector(".player__title");
+  let current = null;
+
+  const render = () => {
+    buttons.forEach((button) => {
+      button.setAttribute("aria-pressed", String(button === current && !audio.paused));
+      button.classList.toggle("is-current", button === current);
     });
+  };
+
+  const play = (button) => {
+    if (button !== current) {
+      current = button;
+      audio.src = button.dataset.src;
+      title.textContent = button.querySelector(".track__title").textContent;
+    }
+    // play() returns a promise, rejected if the browser blocks playback.
+    audio.play().catch(() => {});
+  };
+
+  buttons.forEach((button) => {
+    button.addEventListener("click", () => {
+      if (button === current && !audio.paused) {
+        audio.pause();
+      } else {
+        play(button);
+      }
+    });
+  });
+
+  audio.addEventListener("play", () => {
+    label.textContent = "En lecture";
+    render();
+  });
+
+  audio.addEventListener("pause", () => {
+    label.textContent = "En pause";
+    render();
+  });
+
+  audio.addEventListener("ended", () => {
+    const next = buttons[buttons.indexOf(current) + 1];
+    if (next) {
+      play(next);
+    } else {
+      label.textContent = "Fin de la playlist";
+      render();
+    }
   });
 }
 
 /**
- * Gallery modal (replaced by a <dialog> in step D).
+ * Gallery lightbox with previous / next, built on the native <dialog>.
+ * Without JavaScript (or <dialog> support), each link simply opens the photo.
  */
-function initGalleryModal() {
-  const modal = document.getElementById("imageModal");
-  const modalImg = document.getElementById("modalImage");
-  const closeBtn = document.querySelector(".modal-close");
-  if (!modal || !modalImg || !closeBtn) return;
+function initGallery() {
+  const links = [...document.querySelectorAll(".gallery__link")];
+  const dialog = document.querySelector(".lightbox");
+  if (!links.length || !dialog || typeof dialog.showModal !== "function") return;
 
-  document.querySelectorAll(".gallery-card img").forEach((img) => {
-    img.addEventListener("click", () => {
-      modal.style.display = "flex";
-      modalImg.src = img.src;
+  const image = dialog.querySelector(".lightbox__img");
+  const count = dialog.querySelector(".lightbox__count");
+  let index = 0;
+
+  const show = (newIndex) => {
+    index = (newIndex + links.length) % links.length;
+    const link = links[index];
+    image.src = link.href;
+    image.alt = link.querySelector("img")?.alt ?? "";
+    image.hidden = false;
+    count.textContent = `${index + 1} / ${links.length}`;
+  };
+
+  links.forEach((link, i) => {
+    link.addEventListener("click", (event) => {
+      event.preventDefault();
+      show(i);
+      dialog.showModal();
     });
   });
 
-  closeBtn.addEventListener("click", () => {
-    modal.style.display = "none";
+  dialog.querySelector(".lightbox__prev").addEventListener("click", () => show(index - 1));
+  dialog.querySelector(".lightbox__next").addEventListener("click", () => show(index + 1));
+  dialog.querySelector(".lightbox__close").addEventListener("click", () => dialog.close());
+
+  // Click on the dark background closes the lightbox.
+  dialog.addEventListener("click", (event) => {
+    if (event.target === dialog || event.target.classList.contains("lightbox__inner")) dialog.close();
   });
 
-  modal.addEventListener("click", (event) => {
-    if (event.target === modal) modal.style.display = "none";
+  dialog.addEventListener("keydown", (event) => {
+    if (event.key === "ArrowLeft") show(index - 1);
+    if (event.key === "ArrowRight") show(index + 1);
+  });
+
+  // Escape is handled by <dialog>; give focus back to the photo that was opened.
+  dialog.addEventListener("close", () => {
+    image.hidden = true;
+    image.removeAttribute("src");
+    links[index].focus();
   });
 }
 
 document.addEventListener("DOMContentLoaded", () => {
   initNavigation();
   initPlaylist();
-  initGalleryModal();
+  initGallery();
 });
